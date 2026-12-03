@@ -174,9 +174,9 @@ table.cmp th{width:auto;white-space:normal}
 .libbox{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
 .libbox p{margin:0 0 4px;color:var(--mute);font-size:15px}
 .libmore{padding:18px 22px}.libmore h3{font-size:20px}
-.libideas li{margin:6px 0}
+blockquote.tpl{white-space:pre-wrap;background:var(--chip);border-left:4px solid var(--teal);border-radius:10px;margin:8px 0 6px;padding:12px 14px;font-size:16px}.tplcopy{margin:0 0 10px}.libtiles .tier{min-width:150px}
 a.libjump{text-decoration:none;color:inherit}
-@media print{nav.tabs,header.band,.libbar,#bbSync,#bbLoad,.libmore{display:none!important}body{background:#fff;color:#000}.libg{border:0}.libb{padding:0}}
+@media print{nav.tabs,header.band,.libbar,.tplcopy,#bbSync,#bbLoad,.libmore{display:none!important}body{background:#fff;color:#000}.libg{border:0}.libb{padding:0}}
 </style>
 </head>
 <body>
@@ -357,12 +357,8 @@ a.libjump{text-decoration:none;color:inherit}
 <div id="pageLib" hidden>
 <header class="band"><div class="wrap">
   <h1>Library</h1>
-  <p>Guides and background for running the Bop Boppers campaign. Click a guide to open it. Every guide can be printed.</p>
-  <div class="tiers">
-    <a class="tier libjump" href="#lib-email"><b>1</b><span>Connect your email</span></a>
-    <a class="tier libjump" href="#lib-npo"><b>2</b><span>Two set-ups: business + non-profit</span></a>
-    <a class="tier libjump" href="#lib-more"><b>+</b><span>More guides coming</span></a>
-  </div>
+  <p>Ten short guides for running the Bop Boppers campaign. Click one to open it. Every guide has a Print button.</p>
+  <div class="tiers libtiles"><a class="tier libjump" href="#lib-email"><b>1</b><span>Connect your email</span></a><a class="tier libjump" href="#lib-npo"><b>2</b><span>Business + non-profit</span></a><a class="tier libjump" href="#lib-start"><b>3</b><span>Quick start</span></a><a class="tier libjump" href="#lib-replies"><b>4</b><span>Answering a reply</span></a><a class="tier libjump" href="#lib-packages"><b>5</b><span>Sponsor packages</span></a><a class="tier libjump" href="#lib-after"><b>6</b><span>After every free show</span></a><a class="tier libjump" href="#lib-proof"><b>7</b><span>Proof that it works</span></a><a class="tier libjump" href="#lib-calendar"><b>8</b><span>When to contact whom</span></a><a class="tier libjump" href="#lib-rules"><b>9</b><span>Email rules</span></a><a class="tier libjump" href="#lib-links"><b>10</b><span>Useful links</span></a></div>
 </div></header>
 <main class="band"><div class="wrap lib">
 
@@ -557,20 +553,262 @@ a.libjump{text-decoration:none;color:inherit}
 </div>
 </details>
 
-<section class="libg libmore" id="lib-more">
-<h3>More guides to add</h3>
-<p class="note">Ideas for the next pages in the Library. Tell Adam which ones you'd like.</p>
-<ul class="libideas">
-  <li><b>Quick start: using this dashboard.</b> Find leads, add them to the Pipeline, press GO, deal with replies.</li>
-  <li><b>Answering a reply.</b> Ready-to-use replies for "send more info", "what does it cost?", "not this year" and "yes please".</li>
-  <li><b>Sponsor packages.</b> One school, ten schools, a term, a Christmas tour: what each costs and what the sponsor gets.</li>
-  <li><b>After every free show.</b> A checklist: photos (with permission), child count, teacher quote, and a one-page report for the sponsor.</li>
-  <li><b>Proof that it works.</b> Where to keep thank-you letters, numbers since 2016, and testimonials for pitches.</li>
-  <li><b>When to contact whom.</b> School holidays, CSI budget seasons and grant deadlines on one calendar.</li>
-  <li><b>Email rules.</b> The basics of POPIA, the "stop" promise and why we never buy email lists.</li>
-  <li><b>Useful links.</b> The promo video, logos, photos and your Facebook and Instagram.</li>
+<details class="libg" id="lib-start">
+<summary><span class="libn">3</span><span><b>Quick start: using this dashboard</b><small>What each page is for, and the five steps from "found a lead" to "booked".</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<h3>The pages along the top</h3>
+<table class="libt">
+<tr><th>Hot leads</th><td>Start here. The 30 best leads in each list that you haven't started on yet.</td></tr>
+<tr><th>Pipeline</th><td>Everyone you're working on, in columns from <b>To contact</b> to <b>Won</b>. The green <b>GO</b> button is here.</td></tr>
+<tr><th>Clients</th><td>Schools and events that have booked you before, and when to ask them again.</td></tr>
+<tr><th>Prospects</th><td>Malls, festivals, events and groups that could pay for a show.</td></tr>
+<tr><th>Schools &amp; ECD map</th><td>Schools and early-learning centres on a map. Click the coloured boxes at the top to filter.</td></tr>
+<tr><th>Sponsors</th><td>Companies, trusts and funds that could pay for free shows.</td></tr>
+<tr><th>Library</th><td>These guides.</td></tr>
+</table>
+<h3>Five steps, every week</h3>
+<ol class="steps">
+  <li><b>Pick leads.</b> On Hot leads (or any list), click a name to read about it. If it looks good, click <b>Add to pipeline</b>. To add lots at once, tick the small box on each card, then click <b>Add to pipeline</b> in the bar at the bottom.</li>
+  <li><b>Check the email.</b> In the Pipeline, click a card in <b>To contact</b>. The email is already written. Read it, change anything you like, and click <b>Save edits</b>. If a line says <b>[CHECK]</b>, fix it: that email won't send until you do.</li>
+  <li><b>Press GO.</b> Then press <b>SURE?</b>. The emails go out a few at a time on weekday mornings, and each card moves to <b>Contacted</b> as it goes.</li>
+  <li><b>Answer replies in Gmail.</b> When someone replies, their card says <b>Replied</b>. Answer from Gmail (see the guide "Answering a reply"), then drag or move the card to <b>In conversation</b>.</li>
+  <li><b>Close it.</b> When they book or pay, move the card to <b>Won</b>. If they say no, move it to <b>Lost</b>. Lost isn't forever: try them again next year.</li>
+</ol>
+<p class="tip"><b>Good habits:</b> about 20 new leads a week is plenty. Fill in <b>Next action</b> and its date on each card so you know what to do tomorrow. Everything saves automatically to your Google Sheet.</p>
+</div>
+</details>
+
+<details class="libg" id="lib-replies">
+<summary><span class="libn">4</span><span><b>Answering a reply</b><small>Ready-made answers to copy into Gmail and adjust.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<p>Reply within one working day if you can: a quick answer wins bookings. Copy the text, paste it into your Gmail reply, and change the words in [brackets]. Check the "From" line says lianne@bopboppers.co.za.</p>
+
+<h3>"Please send more information"</h3>
+<blockquote class="tpl">Hi [name],
+
+Thank you so much for getting back to me! Here's a little more about us.
+
+The Bop Boppers! is a musical show for young children (ECD to Grade 1) starring Bella and Banjo. Through songs, dance and lots of joining in, it teaches [recycling and caring for the planet / being kind to everyone / trying new things]. You can see a short clip here: https://www.youtube.com/watch?v=rV58wb5E7pM
+
+We've performed for around 150–200 schools since 2016, and we bring [the show, sound and costumes]: you just need [a space and an audience].
+
+Would a date in [month] suit you? I'd be happy to have a quick call too.
+
+Warm regards,
+Lianne Curtis
+The Bop Boppers!</blockquote>
+
+<h3>"What does it cost?" (paying school or event)</h3>
+<blockquote class="tpl">Hi [name],
+
+Thanks for asking! For [school / event], a show is R[your price], which includes [the full show, travel within Cape Town, set-up and pack-down]. [Add any extras, e.g. a second show on the same day for R…]
+
+Let me know which dates work for you and I'll pencil you in.
+
+Warm regards,
+Lianne</blockquote>
+
+<h3>A sponsor says "tell me more"</h3>
+<blockquote class="tpl">Hi [name],
+
+Thank you for your interest in helping us bring the Bop Boppers to children who would never otherwise see a live show.
+
+A free show at an under-resourced school or ECD centre costs about R3,500. A term of ten schools is about R35,000. In return your company gets your logo on our banner, a thank-you during the show, social media posts, and a short photo report after every visit. Your staff are very welcome to come along.
+
+[If they need a registered charity:] Donations can go through our partner charity, [SAVE Foundation], which handles the funds.
+
+Could we have a 15-minute call next week? I can share our sponsor sheet.
+
+Warm regards,
+Lianne Curtis
+The Bop Boppers!</blockquote>
+
+<h3>"Not this year" / "No budget right now"</h3>
+<blockquote class="tpl">Hi [name],
+
+Thank you for letting me know, I completely understand. Would it be all right if I got in touch again in [month], when you're planning next year?
+
+Warm regards,
+Lianne</blockquote>
+<p class="note">Then set the card's <b>Next action</b> to "Try again" with that date, and move it to <b>Lost</b> for now.</p>
+
+<h3>"Yes please, let's book"</h3>
+<blockquote class="tpl">Hi [name],
+
+Wonderful, we can't wait! To confirm:
+• Date and time: [ ]
+• Address: [ ]
+• Number of children and ages: [ ]
+• Contact on the day (name and phone): [ ]
+• Fee: R[ ] [or: sponsored by …, free to the school]
+
+I'll send a short booking confirmation. Please let me know if you need anything from us before then.
+
+Warm regards,
+Lianne</blockquote>
+<p class="note">Then move the card to <b>Won</b>.</p>
+
+<h3>"Please stop emailing" / "Remove me"</h3>
+<blockquote class="tpl">Hi [name],
+
+Of course, I've taken you off our list and won't email again. Sorry for the bother.
+
+Kind regards,
+Lianne</blockquote>
+<p class="note">The tracker usually notices "stop" by itself. If it didn't, add their email address to the <b>Do not contact</b> tab in the Google Sheet.</p>
+</div>
+</details>
+
+<details class="libg" id="lib-packages">
+<summary><span class="libn">5</span><span><b>Sponsor packages</b><small>What to offer, what it costs, and what the sponsor gets.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<p>Sponsors like a clear menu. These prices cover the performers (about R1,200 a show), fuel, props and the time to organise and report, so the programme can keep going. Change them if your costs change.</p>
+<table class="libt cmp">
+<tr><th>Package</th><th>Price</th><th>What it pays for</th><th>What the sponsor gets</th></tr>
+<tr><th>One school</th><td>About R3,500</td><td>One free show at an under-resourced school or ECD centre</td><td>Thank-you in the show, a social post, a photo report</td></tr>
+<tr><th>A term (10 schools)</th><td>About R35,000</td><td>Ten free shows over one school term</td><td>All of the above, plus logo on the banner all term and a summary report</td></tr>
+<tr><th>Christmas tour</th><td>Ask: priced per number of schools</td><td>A run of free shows in the last weeks of the school year</td><td>Named as the tour's sponsor ("brought to you by…")</td></tr>
+<tr><th>A new show</th><td>Priced separately</td><td>A new show on a theme the sponsor cares about: water saving, road safety, healthy eating, bullying</td><td>Their cause on stage, and naming rights</td></tr>
+<tr><th>In kind</th><td>No money</td><td>Food for the schools (porridge, soup), transport, printing, a venue</td><td>A thank-you in the show and on social media</td></tr>
+</table>
+<h3>What every sponsor can have</h3>
+<ul class="check"><li>Logo on the show banner</li><li>A thank-you from Bella and Banjo during the show</li><li>Posts on Facebook and Instagram</li><li>A short photo report after each visit (see "After every free show")</li><li>Staff welcome to come and volunteer on the day</li></ul>
+<h3>Who we don't take money from</h3>
+<p>Hunting, betting on animals, or anything that isn't child-friendly. Casino groups: decide before you approach them.</p>
+<p class="tip"><b>Tip:</b> always offer two options, for example "one school for R3,500, or a whole term for R35,000". People usually pick one rather than say no.</p>
+</div>
+</details>
+
+<details class="libg" id="lib-after">
+<summary><span class="libn">6</span><span><b>After every free show</b><small>A 10-minute checklist, and a report template for the sponsor.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<h3>On the day</h3>
+<ul class="check">
+  <li>Ask the teacher or principal <b>before</b> taking photos. Only photograph children whose school has given permission, and never post children's names.</li>
+  <li>Take 5–10 photos: the sponsor's banner, the children joining in, the team with the teachers.</li>
+  <li>Count the children (ask the teacher for the number) and note their ages or grades.</li>
+  <li>Ask a teacher for one sentence about the show. Write it down with their name and role, and ask if you may use it.</li>
+  <li>If food was given, note what and how much.</li>
 </ul>
-</section>
+<h3>Within a week, send the sponsor this</h3>
+<blockquote class="tpl">Subject: Thank you! Your Bop Boppers show at [school name]
+
+Hi [name],
+
+On [date], thanks to [company], Bella and Banjo performed for [number] children aged [ages] at [school / ECD centre] in [area].
+
+The show was about [recycling / kindness / trying new things], and [one short sentence about a lovely moment].
+
+"[Teacher's quote]" – [name, role, school]
+
+[We also handed over …]
+
+A few photos are attached. Please feel free to share them, and tag us @bopboppers.
+
+Thank you for making this possible.
+
+Warm regards,
+Lianne Curtis
+The Bop Boppers!</blockquote>
+<h3>Then</h3>
+<ul class="check"><li>Post one or two photos on Facebook and Instagram and thank the sponsor.</li><li>Add the numbers to your running totals (see "Proof that it works").</li><li>Keep the photos in one Google Drive folder per school, with the date in the name.</li></ul>
+</div>
+</details>
+
+<details class="libg" id="lib-proof">
+<summary><span class="libn">7</span><span><b>Proof that it works</b><small>Collect the numbers and kind words that win sponsors.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<p>Sponsors give to programmes they can see working. A few numbers and a few quotes, kept up to date, make every pitch stronger.</p>
+<h3>Keep a running total</h3>
+<p>Make a simple list (a tab in your Google Sheet is perfect) with one line per show:</p>
+<table class="libt cmp"><tr><th>Date</th><th>School</th><th>Area</th><th>Children</th><th>Ages</th><th>Free or paid</th><th>Sponsor</th><th>Quote?</th></tr><tr><td>e.g. 12 Feb</td><td>[ECD name]</td><td>Khayelitsha</td><td>85</td><td>3–6</td><td>Free</td><td>[Company]</td><td>Yes</td></tr></table>
+<p>From that you can say things like: <i>"Since 2016 we've performed at about 150–200 schools. In 2027 we reached [number] children at [number] free shows."</i></p>
+<h3>Gather what you already have</h3>
+<ul class="check">
+  <li>Find the thank-you emails and letters from teachers and principals. Save them in one Drive folder called "Testimonials".</li>
+  <li>Pick the best five short quotes. Check each person is happy to be quoted.</li>
+  <li>Choose 10 great photos you have permission to use, including some from under-resourced schools.</li>
+  <li>Ask SAVE Foundation and Sing for Africa if they'd give you a short endorsement.</li>
+  <li>Screenshot your Facebook reviews (96% recommend).</li>
+</ul>
+<h3>Where to use it</h3>
+<p>In the first email to sponsors, in the sponsor sheet, on the website, and in every report.</p>
+</div>
+</details>
+
+<details class="libg" id="lib-calendar">
+<summary><span class="libn">8</span><span><b>When to contact whom</b><small>School terms for 2027, and the best months for each kind of lead.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<h3>2027 public school terms</h3>
+<table class="libt">
+<tr><th>Term 1</th><td>13 January – 19 March</td></tr>
+<tr><th>Term 2</th><td>6 April – 25 June</td></tr>
+<tr><th>Term 3</th><td>20 July – 1 October</td></tr>
+<tr><th>Term 4</th><td>11 October – 8 December</td></tr>
+</table>
+<p class="note">Government school dates from the Department of Basic Education. Private schools and ECD centres set their own, so check with each one.</p>
+<h3>The best time for each kind of lead</h3>
+<table class="libt">
+<tr><th>Schools and ECDs</th><td>Email in the <b>first three weeks of each term</b>, when they plan the term. Avoid exam weeks (end of term 2 and term 4) and the holidays. Nobody reads school email from mid-December to mid-January.</td></tr>
+<tr><th>Companies (sponsors)</th><td>Weekdays, all year. Many companies plan next year's giving budgets months ahead, so a "Christmas tour" pitch works best by <b>August–September</b>. Avoid 15 December – 10 January.</td></tr>
+<tr><th>Trusts and grants</th><td>Go by their deadline. The <b>Sponsors</b> page has an "Application deadlines calendar".</td></tr>
+<tr><th>Malls and events</th><td>Pitch <b>3–4 months before</b> the season: school holidays, Easter, Heritage Day, Christmas. The <b>Prospects</b> page has a "Pitch calendar".</td></tr>
+<tr><th>Past clients</th><td>The <b>Clients</b> page has a "Rebooking calendar". Contact them about the same time they booked last year.</td></tr>
+</table>
+<h3>A simple year</h3>
+<ul class="check">
+  <li><b>January–March:</b> sponsors (new budgets) and schools for term 1–2 shows.</li>
+  <li><b>April–June:</b> winter-holiday events and malls; schools for term 3.</li>
+  <li><b>July–September:</b> the Christmas tour pitch to sponsors and malls; schools for term 4.</li>
+  <li><b>October–November:</b> deliver shows, send reports, ask happy sponsors about next year.</li>
+  <li><b>December:</b> perform, thank everyone, rest.</li>
+</ul>
+</div>
+</details>
+
+<details class="libg" id="lib-rules">
+<summary><span class="libn">9</span><span><b>Email rules</b><small>Staying on the right side of the law (POPIA) and keeping people happy.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<p>South Africa's privacy law, <b>POPIA</b>, covers emails that promote your shows or ask for sponsorship or donations, including emails to schools and companies. The rules are simple, and the tracker already does most of them for you.</p>
+<h3>The rules</h3>
+<ul class="check">
+  <li><b>Say who you are.</b> Every email comes from your name and lianne@bopboppers.co.za. (Done for you.)</li>
+  <li><b>Give a way to say no.</b> Every email ends with the "reply stop" line. (Done for you.)</li>
+  <li><b>When someone says no, stop for good.</b> They go on the <b>Do not contact</b> tab and are never emailed again. (The tracker does this when it spots "stop"; add anyone it misses.)</li>
+  <li><b>New people: one approach.</b> For someone who has never been your customer, the law allows one email to ask whether they're interested. If they don't answer, don't keep emailing them. Past clients you can email about similar shows, as long as they can opt out.</li>
+  <li><b>Only use addresses you found honestly:</b> on their website, from them, or from your own records. Never buy email lists.</li>
+  <li><b>Keep it to work addresses</b> (office@, info@, principal@) rather than someone's private email.</li>
+  <li><b>Keep people's details safe.</b> Don't share your lists with anyone else.</li>
+</ul>
+<p class="warn"><b>The follow-up email:</b> the tracker can send one reminder after 8 days. For people who've never been your customer, that may count as a second approach. Ask Adam to switch follow-ups off for new contacts until you've checked this. This is background, not legal advice.</p>
+<h3>Being nice (good for bookings too)</h3>
+<ul class="check"><li>Short emails, one clear question.</li><li>No more than 20 a day, on weekday mornings. (Done for you.)</li><li>Reply to every answer, even a "no thank you".</li></ul>
+</div>
+</details>
+
+<details class="libg" id="lib-links">
+<summary><span class="libn">10</span><span><b>Useful links</b><small>Video, social media and the tools behind this dashboard.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<table class="libt">
+<tr><th>Promo video</th><td><a href="https://www.youtube.com/watch?v=rV58wb5E7pM" target="_blank" rel="noopener">YouTube: The Bop Boppers promo</a>. Paste this link into emails to sponsors and schools.</td></tr>
+<tr><th>Facebook</th><td><a href="https://www.facebook.com/bopboppers" target="_blank" rel="noopener">facebook.com/bopboppers</a></td></tr>
+<tr><th>Instagram</th><td><a href="https://www.instagram.com/bopboppers" target="_blank" rel="noopener">@bopboppers</a></td></tr>
+<tr><th>YouTube channel</th><td><a href="https://www.youtube.com/@thebopboppers3213" target="_blank" rel="noopener">@thebopboppers3213</a></td></tr>
+<tr><th>The tracker</th><td>Your Google Sheet "Bop Boppers Sponsorship Tracker": everything in this dashboard is saved there. Adam sent you the link.</td></tr>
+<tr><th>Logos and photos</th><td>In your Google Drive. Tip: make one folder called "Sponsor pack" with your logo, the best 10 photos and the sponsor sheet, ready to attach.</td></tr>
+<tr><th>Help</th><td>Adam. Send a screenshot of what you see and what you clicked.</td></tr>
+</table>
+</div>
+</details>
+
 
 </div></main>
 </div>
@@ -1260,7 +1498,7 @@ async function load(){
     db.collection("sales").onSnapshot(s=>{pipe={};rows(s).forEach(r=>pipe[r.id]=r);render();smigrate()},()=>{});
     db.collection("clients").onSnapshot(s=>{cli={};rows(s).forEach(r=>cli[r.id]=r);render()},()=>{})}
 }
-const HASH={"#hot":"hot","#hot-leads":"hot","#pipeline":"pipe","#clients":"clients","#prospects":"sales","#sales":"sales","#schools":"schools","#sponsors":"spon","#sponsorship":"spon","#library":"lib","#lib-email":"lib","#lib-npo":"lib"};
+const HASH={"#hot":"hot","#hot-leads":"hot","#pipeline":"pipe","#clients":"clients","#prospects":"sales","#sales":"sales","#schools":"schools","#sponsors":"spon","#sponsorship":"spon","#library":"lib","#lib-email":"lib","#lib-npo":"lib","#lib-start":"lib","#lib-replies":"lib","#lib-packages":"lib","#lib-after":"lib","#lib-proof":"lib","#lib-calendar":"lib","#lib-rules":"lib","#lib-links":"lib"};
 window.__BBH=location.hash;tab(HASH[location.hash]||"hot");if(!loaded)load();
 const SMAP={"Contacted":"Contacted","Quoted":"Quoted / Applied","Booked":"Won","Not now":"Lost"};let smig=false;
 async function smigrate(){if(smig||!all.length)return;smig=true;await DL.whenReady();
@@ -1479,7 +1717,8 @@ if(location.hash==="#schools"&&!$("pageSchools").hidden)window.BB_SCHOOLS();
 function openLib(id){window.BB_TAB&&window.BB_TAB("lib");const d=$(id);if(d){if(d.tagName==="DETAILS")d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),50)}}
 document.querySelectorAll("a.libjump").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openLib(a.getAttribute("href").slice(1))}));
 document.querySelectorAll(".libprint").forEach(b=>b.addEventListener("click",()=>{const g=b.closest("details");document.querySelectorAll("details.libg").forEach(d=>{d.dataset.p=d===g?"1":"";d.style.display=d===g?"":"none"});g.open=true;window.print();document.querySelectorAll("details.libg").forEach(d=>d.style.display="")}));
-const h=window.__BBH||location.hash;if(h==="#lib-email"||h==="#lib-npo")openLib(h.slice(1));
+const h=window.__BBH||location.hash;if(/^#lib-/.test(h))openLib(h.slice(1));
+document.querySelectorAll("blockquote.tpl").forEach(q=>{const b=document.createElement("button");b.type="button";b.className="ghost tplcopy";b.textContent="Copy this text";b.onclick=async()=>{try{await navigator.clipboard.writeText(q.textContent.trim());b.textContent="Copied ✓"}catch(e){const r=document.createRange();r.selectNodeContents(q);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);b.textContent="Selected: press Ctrl+C"}setTimeout(()=>b.textContent="Copy this text",2500)};q.after(b)});
 })();
 </script>
 </body>

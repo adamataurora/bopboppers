@@ -144,6 +144,7 @@ a{color:var(--teal)}
 .dlgrid input,.dlgrid select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px}
 .ghost{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:700;cursor:pointer}
 .segrow{cursor:pointer;border-radius:8px;padding:2px 6px;margin:0 -6px}.segrow:hover{background:rgba(255,255,255,.12)}.segrow.on{background:rgba(255,255,255,.22);font-weight:800}
+.rowbtn{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:3px 6px;border-radius:8px}.rowbtn:hover{background:rgba(255,255,255,.15)}.rowbtn.on{background:rgba(255,255,255,.3);outline:2px solid #fff}.stgbtn{border:0;font:inherit;cursor:pointer;color:inherit}.stgbtn.on{outline:2px solid #fff}.totbtn{cursor:pointer}.totbtn:hover{opacity:.85}.totbtn small::after{content:" · click to show all";font-weight:600}
 .tbtn{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.tbtn:hover{background:rgba(255,255,255,.2)}.tbtn.on{background:rgba(255,255,255,.3);outline:2px solid #fff}
 
 .lib{max-width:860px}
@@ -1242,14 +1243,20 @@ function summary(){
   $("tiers").innerHTML=[["A",t.A,"Tier A · warm"],["B",t.B,"Tier B · strong fit"],["C",t.C,"Tier C · broader"],["contact",ct,"with a route in"],["wc",wc,"Western Cape"]].map(([f,n,l])=>`<button type="button" class="tier tbtn${sOn(f)?" on":""}" data-f="${f}" aria-pressed="${sOn(f)}" title="Show only these"><b>${n}</b><span>${l}${sOn(f)?" · click to clear":""}</span></button>`).join("");
   const by={};orgs.forEach(o=>{const k=TYPES[o.funding_type]?o.funding_type:"other";by[k]=(by[k]||0)+1});
   const mx=Math.max(1,...Object.values(by));
-  $("mix").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="row"><span>${TYPES[k]}</span><div class="bar"><i style="width:${(n/mx*100).toFixed(1)}%"></i></div><span class="n">${n}</span></div>`).join("")||`<p class="note" style="color:#e7dcff">No records yet</p>`;
-  const inP=orgs.filter(o=>DL.get("spon",o.id)).length;
-  $("stages").innerHTML=inP?`<span class="stg">${inP} in the Pipeline</span>`:"";
+  $("mix").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const on=$("fType").value===k;return `<button type="button" class="row rowbtn${on?" on":""}" data-t="${k}" aria-pressed="${on}" title="${on?"Click to clear":"Show only these"}"><span>${TYPES[k]}</span><div class="bar"><i style="width:${(n/mx*100).toFixed(1)}%"></i></div><span class="n">${n}</span></button>`}).join("")||`<p class="note" style="color:#e7dcff">No records yet</p>`;
+  const inP=orgs.filter(o=>DL.get("spon",o.id)).length,pOn=$("fStage").value==="in";
+  $("stages").innerHTML=inP?`<button type="button" class="stg stgbtn${pOn?" on":""}" aria-pressed="${pOn}" title="${pOn?"Click to clear":"Show only these"}">${inP} in the Pipeline${pOn?" · click to clear":""}</button>`:"";
+  const anyF=$("fTier").value||$("fType").value||$("fStage").value||$("fWC").checked||$("fContact").checked||$("fECD").checked||$("fArts").checked||$("fTime").value||$("q").value||segSel;
+  $("total").classList.toggle("totbtn",!!anyF);$("total").title=anyF?"Click to clear all filters":"";
 }
 let segSel="";
 $("tiers").addEventListener("click",e=>{const b=e.target.closest(".tbtn");if(!b)return;const f=b.dataset.f;
   if(f==="contact")$("fContact").checked=!$("fContact").checked;else if(f==="wc")$("fWC").checked=!$("fWC").checked;else $("fTier").value=$("fTier").value===f?"":f;
   shown=60;render();document.querySelector("#pageSpon .filters").scrollIntoView({behavior:"smooth"})});
+const sponGo=()=>{shown=60;render();document.querySelector("#pageSpon .filters").scrollIntoView({behavior:"smooth"})};
+$("mix").addEventListener("click",e=>{const b=e.target.closest(".rowbtn");if(!b)return;$("fType").value=$("fType").value===b.dataset.t?"":b.dataset.t;sponGo()});
+$("stages").addEventListener("click",e=>{if(!e.target.closest(".stgbtn"))return;$("fStage").value=$("fStage").value==="in"?"":"in";sponGo()});
+$("total").addEventListener("click",()=>{if(!$("total").classList.contains("totbtn"))return;["fTier","fType","fStage","fTime","q"].forEach(i=>$(i).value="");["fWC","fContact","fECD","fArts"].forEach(i=>$(i).checked=false);segSel="";shown=60;renderSegs();render()});
 $("count").addEventListener("click",e=>{if(e.target.closest("#segClear")){segSel="";shown=60;renderSegs();render()}});
 $("segs").addEventListener("click",e=>{const b=e.target.closest(".seg[data-seg]");if(!b)return;segSel=segSel===b.dataset.seg?"":b.dataset.seg;shown=60;renderSegs();render();if(segSel)document.querySelector("#pageSpon .filters").scrollIntoView({behavior:"smooth"})});
 function renderSegs(){
@@ -1258,7 +1265,7 @@ function renderSegs(){
 }
 function filtered(){
   const q=$("q").value.trim().toLowerCase(),ti=$("fTier").value,ty=$("fType").value,st=$("fStage").value;
-  return orgs.filter(o=>(!segSel||(o.segments||[]).includes(segSel))&&(!ti||o.suggested_tier===ti)&&(!ty||o.funding_type===ty)&&(!st||(st==="in")===!!DL.get("spon",o.id))
+  return orgs.filter(o=>(!segSel||(o.segments||[]).includes(segSel))&&(!ti||o.suggested_tier===ti)&&(!ty||(TYPES[o.funding_type]?o.funding_type:"other")===ty)&&(!st||(st==="in")===!!DL.get("spon",o.id))
     &&(!$("fWC").checked||o.western_cape_presence==="yes")&&(!$("fContact").checked||hasContact(o))
     &&(!$("fECD").checked||o.funds_ecd_or_education==="yes")&&(!$("fArts").checked||o.funds_arts_culture==="yes")
     &&(!q||[o.org_name,o.sector,o.focus_areas,o.csi_programme,o.fit_rationale,o.notes].join(" ").toLowerCase().includes(q))&&timeOk(o))

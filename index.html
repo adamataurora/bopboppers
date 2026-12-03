@@ -746,8 +746,8 @@ function summary(){
   $("total").firstChild.nodeValue=orgs.length.toLocaleString();
   const t={A:0,B:0,C:0};orgs.forEach(o=>{if(t[o.suggested_tier]!=null)t[o.suggested_tier]++});
   const wc=orgs.filter(o=>o.western_cape_presence==="yes").length,ct=orgs.filter(hasContact).length;
-  $("tiers").innerHTML=[["A","warm"],["B","strong fit"],["C","broader"]].map(([k,l])=>`<div class="tier"><b>${t[k]}</b><span>Tier ${k} · ${l}</span></div>`).join("")
-    +`<div class="tier"><b>${ct}</b><span>with a route in</span></div><div class="tier"><b>${wc}</b><span>Western Cape</span></div>`;
+  const sOn=f=>f==="contact"?$("fContact").checked:f==="wc"?$("fWC").checked:$("fTier").value===f;
+  $("tiers").innerHTML=[["A",t.A,"Tier A · warm"],["B",t.B,"Tier B · strong fit"],["C",t.C,"Tier C · broader"],["contact",ct,"with a route in"],["wc",wc,"Western Cape"]].map(([f,n,l])=>`<button type="button" class="tier tbtn${sOn(f)?" on":""}" data-f="${f}" aria-pressed="${sOn(f)}" title="Show only these"><b>${n}</b><span>${l}${sOn(f)?" · click to clear":""}</span></button>`).join("");
   const by={};orgs.forEach(o=>{const k=TYPES[o.funding_type]?o.funding_type:"other";by[k]=(by[k]||0)+1});
   const mx=Math.max(1,...Object.values(by));
   $("mix").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="row"><span>${TYPES[k]}</span><div class="bar"><i style="width:${(n/mx*100).toFixed(1)}%"></i></div><span class="n">${n}</span></div>`).join("")||`<p class="note" style="color:#e7dcff">No records yet</p>`;
@@ -755,6 +755,9 @@ function summary(){
   $("stages").innerHTML=inP?`<span class="stg">${inP} in the Pipeline</span>`:"";
 }
 let segSel="";
+$("tiers").addEventListener("click",e=>{const b=e.target.closest(".tbtn");if(!b)return;const f=b.dataset.f;
+  if(f==="contact")$("fContact").checked=!$("fContact").checked;else if(f==="wc")$("fWC").checked=!$("fWC").checked;else $("fTier").value=$("fTier").value===f?"":f;
+  shown=60;render();document.querySelector("#pageSpon .filters").scrollIntoView({behavior:"smooth"})});
 $("count").addEventListener("click",e=>{if(e.target.closest("#segClear")){segSel="";shown=60;renderSegs();render()}});
 $("segs").addEventListener("click",e=>{const b=e.target.closest(".seg[data-seg]");if(!b)return;segSel=segSel===b.dataset.seg?"":b.dataset.seg;shown=60;renderSegs();render();if(segSel)document.querySelector("#pageSpon .filters").scrollIntoView({behavior:"smooth"})});
 function renderSegs(){
@@ -935,7 +938,9 @@ function renderClients(){
   const c={Active:0,Lapsed:0,"Do not contact":0};cl.forEach(o=>c[cStatus(o)]=(c[cStatus(o)]||0)+1);
   const due=cl.filter(o=>{const d=rebookBy(o);if(!d||cStatus(o)==="Do not contact")return false;const n=TM.days(d);return n>=0&&n<=60}).length;
   const y=new Date().getFullYear();const fees=cl.reduce((s,o)=>s+bookings(o).filter(b=>String(b.date||"").startsWith(String(y))).reduce((t,b)=>t+(Number(String(b.fee||"").replace(/[^\d.]/g,""))||0),0),0);
-  $("cTiers").innerHTML=[[c.Active,"active"],[c.Lapsed,"lapsed (last booked before 2023)"],[due,"to rebook in the next 60 days"],["R"+Math.round(fees).toLocaleString(),"booked fees logged in "+y]].map(([n,l])=>`<div class="tier"><b>${n}</b><span>${l}</span></div>`).join("");
+  const cOn=f=>f==="d60"?$("cDue").value==="d60":$("cStatus").value===f;
+  $("cTiers").innerHTML=[["Active",c.Active,"active"],["Lapsed",c.Lapsed,"lapsed (last booked before 2023)"],["d60",due,"to rebook in the next 60 days"]].map(([f,n,l])=>`<button type="button" class="tier tbtn${cOn(f)?" on":""}" data-f="${f}" aria-pressed="${cOn(f)}" title="Show only these"><b>${n}</b><span>${l}${cOn(f)?" · click to clear":""}</span></button>`).join("")
+    +`<div class="tier"><b>R${Math.round(fees).toLocaleString()}</b><span>booked fees logged in ${y}</span></div>`;
   const by={};cl.forEach(o=>by[o.segment||"Other"]=(by[o.segment||"Other"]||0)+1);const mx=Math.max(1,...Object.values(by));
   $("cMix").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="row segrow${$("cSeg").value===k?" on":""}" data-seg="${esc(k)}" role="button" tabindex="0" aria-pressed="${$("cSeg").value===k}"><span>${esc(k)}</span><div class="bar"><i style="width:${(n/mx*100).toFixed(1)}%"></i></div><span class="n">${n}</span></div>`).join("");
   $("cCal").innerHTML=TM.cal(cl.filter(o=>rebookBy(o)&&TM.days(rebookBy(o))>=-1&&cStatus(o)!=="Do not contact"),rebookBy,o=>o.org_name,o=>o.id);
@@ -974,6 +979,8 @@ $("cGrid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)
 $("cCal").addEventListener("click",e=>{const x=e.target.closest("a[data-id]");if(x)openClient(x.dataset.id)});
 $("cMore").addEventListener("click",()=>{cShown+=60;renderClients()});
 ["cq","cStatus","cSeg","cDue","cSort"].forEach(id=>$(id).addEventListener("input",()=>{cShown=60;renderClients()}));
+$("cTiers").addEventListener("click",e=>{const b=e.target.closest(".tbtn");if(!b)return;const f=b.dataset.f;
+  if(f==="d60")$("cDue").value=$("cDue").value==="d60"?"":"d60";else $("cStatus").value=$("cStatus").value===f?"":f;cShown=60;renderClients();document.querySelector("#pageClients .filters").scrollIntoView({behavior:"smooth"})});
 $("sGrid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(c.dataset.id)});
 const setSel=(sel,v)=>{const el=$(sel);if(![...el.options].some(o=>o.value===v)){el.insertAdjacentHTML("beforeend",`<option>${esc(v)}</option>`)}el.value=el.value===v?"":v};
 const goList=pg=>document.querySelector(pg+" .filters").scrollIntoView({behavior:"smooth"});

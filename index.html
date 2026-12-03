@@ -145,10 +145,42 @@ a{color:var(--teal)}
 .ghost{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:700;cursor:pointer}
 .segrow{cursor:pointer;border-radius:8px;padding:2px 6px;margin:0 -6px}.segrow:hover{background:rgba(255,255,255,.12)}.segrow.on{background:rgba(255,255,255,.22);font-weight:800}
 .tbtn{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.tbtn:hover{background:rgba(255,255,255,.2)}.tbtn.on{background:rgba(255,255,255,.3);outline:2px solid #fff}
+
+.lib{max-width:860px}
+.libg{scroll-margin-top:72px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 16px;padding:0}
+.libg>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:18px}
+.libg>summary::-webkit-details-marker{display:none}
+.libg>summary b{font-family:Fredoka,system-ui,sans-serif;font-size:20px;display:block}
+.libg>summary small{color:var(--mute);font-size:14px}
+.libn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font:700 20px Fredoka,system-ui,sans-serif}
+.libb{padding:0 22px 22px;font-size:17px}
+.libb h3{font-size:20px;margin:26px 0 8px;color:var(--purple)}
+@media (prefers-color-scheme:dark){.libb h3{color:var(--teal)}}
+.libb h4{font-size:17px;margin:0 0 4px}
+.libbar{text-align:right;margin:0}
+ol.steps{counter-reset:st;list-style:none;padding:0;margin:8px 0}
+ol.steps>li{counter-increment:st;position:relative;padding:6px 0 10px 44px;border-bottom:1px dashed var(--line)}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+ul.check{padding-left:22px}ul.check li{margin:4px 0}
+.tip,.warn{border-radius:12px;padding:10px 14px;margin:12px 0}
+.tip{background:var(--chip)}
+.warn{background:light-dark(#fff1f6,#3a1a2a);border-left:4px solid var(--pink)}
+table.libt{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}
+table.libt th,table.libt td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.libt th{white-space:nowrap;width:1%}
+table.cmp th{width:auto;white-space:normal}
+.libb code{background:var(--chip);padding:2px 6px;border-radius:6px;font-size:15px;word-break:break-word}
+.libtwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
+.libbox{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.libbox p{margin:0 0 4px;color:var(--mute);font-size:15px}
+.libmore{padding:18px 22px}.libmore h3{font-size:20px}
+.libideas li{margin:6px 0}
+a.libjump{text-decoration:none;color:inherit}
+@media print{nav.tabs,header.band,.libbar,#bbSync,#bbLoad,.libmore{display:none!important}body{background:#fff;color:#000}.libg{border:0}.libb{padding:0}}
 </style>
 </head>
 <body>
-<nav class="tabs" role="tablist" aria-label="Pages"><button role="tab" id="tHot" aria-selected="true">Hot leads</button><button role="tab" id="tPipe" aria-selected="false">Pipeline</button><button role="tab" id="tClients" aria-selected="false">Clients</button><button role="tab" id="tSales" aria-selected="false">Prospects</button><button role="tab" id="tSchools" aria-selected="false">Schools &amp; ECD map</button><button role="tab" id="tSpon" aria-selected="false">Sponsors</button></nav>
+<nav class="tabs" role="tablist" aria-label="Pages"><button role="tab" id="tHot" aria-selected="true">Hot leads</button><button role="tab" id="tPipe" aria-selected="false">Pipeline</button><button role="tab" id="tClients" aria-selected="false">Clients</button><button role="tab" id="tSales" aria-selected="false">Prospects</button><button role="tab" id="tSchools" aria-selected="false">Schools &amp; ECD map</button><button role="tab" id="tSpon" aria-selected="false">Sponsors</button><button role="tab" id="tLib" aria-selected="false">Library</button></nav>
 <div id="pageHot">
 <header class="band"><div class="wrap">
   <h1>Hot leads</h1>
@@ -319,6 +351,227 @@ a{color:var(--teal)}
   <div class="grid" id="schGrid"></div>
   <p class="empty" id="schEmpty">Loading…</p>
   <button class="more" id="schMore" hidden>Show more</button>
+</div></main>
+</div>
+
+<div id="pageLib" hidden>
+<header class="band"><div class="wrap">
+  <h1>Library</h1>
+  <p>Guides and background for running the Bop Boppers campaign. Click a guide to open it. Every guide can be printed.</p>
+  <div class="tiers">
+    <a class="tier libjump" href="#lib-email"><b>1</b><span>Connect your email</span></a>
+    <a class="tier libjump" href="#lib-npo"><b>2</b><span>Two set-ups: business + non-profit</span></a>
+    <a class="tier libjump" href="#lib-more"><b>+</b><span>More guides coming</span></a>
+  </div>
+</div></header>
+<main class="band"><div class="wrap lib">
+
+<details class="libg" id="lib-email">
+<summary><span class="libn">1</span><span><b>Connect your email so the dashboard can send for you</b><small>Step by step, for a computer. Allow about an hour. Have a cup of tea ready.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+
+<h3>What this does</h3>
+<p>When it's finished, the big green <b>GO</b> button on the Pipeline page will send your emails from <b>lianne@bopboppers.co.za</b>, a few at a time, on weekday mornings. Replies come back to your Gmail. Nothing is sent until you switch it on at the very end, and you can pause it at any time.</p>
+
+<h3>Before you start, have these ready</h3>
+<ul class="check">
+  <li>A <b>laptop or desktop computer</b> (not a phone or tablet: some of the screens below don't exist on a phone).</li>
+  <li>Your <b>Gmail password</b> for licbibo@gmail.com, and your phone nearby in case Google sends you a code.</li>
+  <li>Your <b>1-grid login</b> (the company that looks after bopboppers.co.za), <i>or</i> the password you use for lianne@bopboppers.co.za.</li>
+  <li>The <b>Google Sheet link</b> Adam sent you (the "Bop Boppers tracker").</li>
+</ul>
+<p class="tip"><b>Tip:</b> do this on a video call with Adam the first time. If a screen looks different from what's written here, stop and ask. Don't guess.</p>
+
+<h3>Part A · Send your Bop Boppers emails into Gmail</h3>
+<p>This makes every email sent to lianne@bopboppers.co.za also arrive in your Gmail inbox, so you see all the replies in one place.</p>
+<ol class="steps">
+  <li>Go to <b>1-grid.com</b> and click <b>Login</b> at the top right. Sign in.</li>
+  <li>Find your hosting for <b>bopboppers.co.za</b> and open <b>cPanel</b> (it may be a button called "Login to cPanel" or "Manage").</li>
+  <li>In cPanel, scroll to the section called <b>Email</b> and click <b>Forwarders</b>.</li>
+  <li>Click <b>Add Forwarder</b>.</li>
+  <li>In "Address to Forward" type <b>lianne</b>. Check the box next to it shows <b>bopboppers.co.za</b>.</li>
+  <li>Choose <b>Forward to Email Address</b> and type <b>licbibo@gmail.com</b>.</li>
+  <li>Click <b>Add Forwarder</b>. You should see a green "success" message.</li>
+  <li><b>Test it:</b> from your phone, send a short email to lianne@bopboppers.co.za. Within about 5 minutes it should appear in your Gmail. Check the Spam folder too.</li>
+</ol>
+<p class="tip"><b>Stuck?</b> Phone or live-chat 1-grid support and say: <i>"Please forward lianne@bopboppers.co.za to my Gmail, licbibo@gmail.com, and keep a copy in the mailbox."</i> They do this every day.</p>
+
+<h3>Part B · Find (or reset) your mailbox password</h3>
+<p>Gmail needs the password for lianne@bopboppers.co.za in Part C. If you already know it, skip to Part C.</p>
+<ol class="steps">
+  <li>In cPanel, in the <b>Email</b> section, click <b>Email Accounts</b>.</li>
+  <li>Next to lianne@bopboppers.co.za click <b>Manage</b>.</li>
+  <li>Type a new password, click <b>Update Email Settings</b>, and <b>write the new password down</b>.</li>
+</ol>
+<p class="warn"><b>Careful:</b> if you change the password, your phone's mail app will ask for the new one next time it checks your Bop Boppers email. Just type the new password in there too.</p>
+
+<h3>Part C · Let Gmail send as lianne@bopboppers.co.za</h3>
+<ol class="steps">
+  <li>On the computer, open <b>gmail.com</b> and sign in as <b>licbibo@gmail.com</b>.</li>
+  <li>Click the <b>gear wheel</b> ⚙ at the top right, then the button <b>See all settings</b>.</li>
+  <li>Along the top, click the tab <b>Accounts and Import</b>.</li>
+  <li>Find the line <b>Send mail as</b> and click <b>Add another email address</b>. A small window opens.</li>
+  <li>Name: <b>Lianne Curtis</b>. Email address: <b>lianne@bopboppers.co.za</b>. Leave "Treat as an alias" ticked. Click <b>Next Step</b>.</li>
+  <li>Fill in the next screen exactly like this:
+    <table class="libt"><tr><th>SMTP Server</th><td>mail.bopboppers.co.za</td></tr><tr><th>Port</th><td>465</td></tr><tr><th>Username</th><td>lianne@bopboppers.co.za (the whole address)</td></tr><tr><th>Password</th><td>your mailbox password from Part B</td></tr><tr><th>Option</th><td>Secured connection using <b>SSL</b></td></tr></table></li>
+  <li>Click <b>Add Account</b>.
+    <ul><li>If it shows an error, change the Port to <b>587</b>, choose <b>TLS</b>, and try again.</li><li>Still an error? Check the password by logging in to 1-grid webmail with it. If it works there, ask 1-grid: <i>"What are my outgoing SMTP server, port and security settings?"</i></li></ul></li>
+  <li>Gmail now emails a <b>confirmation code</b> to lianne@bopboppers.co.za. Because of Part A it arrives in your Gmail inbox within a few minutes (look for "Gmail Confirmation").</li>
+  <li>Open that email and click the link in it, <i>or</i> copy the number into the small window and click <b>Verify</b>.</li>
+  <li>Back on <b>Accounts and Import</b>, under "When replying to a message", choose <b>Reply from the same address the message was sent to</b>.</li>
+</ol>
+<p class="tip"><b>Check it worked:</b> click <b>Compose</b> in Gmail. Click the "From" line and you should be able to pick lianne@bopboppers.co.za.</p>
+
+<h3>Part D · Connect the tracker to your Gmail</h3>
+<p class="warn"><b>Important:</b> Google gets confused if more than one Google account is signed in on the same browser. Do this part in a private window where only licbibo@gmail.com is signed in.</p>
+<ol class="steps">
+  <li>In Chrome, press <b>Ctrl + Shift + N</b> (on a Mac: <b>⌘ + Shift + N</b>). A dark "Incognito" window opens.</li>
+  <li>Paste the <b>Google Sheet link</b> into the address bar and press Enter. Sign in as <b>licbibo@gmail.com</b>.</li>
+  <li>Wait about 20 seconds. A new menu called <b>Bop Boppers</b> appears at the top, to the right of "Help". If it doesn't, reload the page.</li>
+  <li>Click <b>Bop Boppers → Check email set-up</b>.</li>
+  <li>A box says <b>Authorisation required</b>. Click <b>Continue</b>, then click <b>licbibo@gmail.com</b>.</li>
+  <li>A screen says <b>"Google hasn't verified this app"</b>. This is normal: Adam built this just for you, so Google hasn't reviewed it. Click the small grey word <b>Advanced</b> at the bottom left.</li>
+  <li>Click <b>Go to Bop Boppers tracker and email sending (unsafe)</b>. (It is safe: it's your own sheet.)</li>
+  <li>A list of permissions appears. Tick <b>Select all</b> if there's a box for it, then click <b>Continue</b> (or <b>Allow</b>).</li>
+  <li>Click <b>Bop Boppers → Check email set-up</b> again. A box appears. You want to see:<br><code>OK: this mailbox can send as lianne@bopboppers.co.za.</code><br>If it says <b>PROBLEM</b> instead, Part C isn't finished: go back and check the "Send mail as" line in Gmail.</li>
+  <li>Click <b>Bop Boppers → Send me a test email</b>. Within a minute a "[TEST]" email arrives in your Gmail. Open it and check it says it's <b>from lianne@bopboppers.co.za</b>.</li>
+  <li>Click <b>Bop Boppers → Turn on automatic sending</b>. A message at the bottom right says it's on.</li>
+</ol>
+<p class="tip">Nothing goes to anyone else yet. The tracker starts in <b>test mode</b>, which sends every email to you instead.</p>
+
+<h3>Part E · Practice run (test mode)</h3>
+<ol class="steps">
+  <li>Open the dashboard and go to <b>Pipeline</b>.</li>
+  <li>Make sure only <b>2 or 3</b> leads are in the <b>To contact</b> column for this practice.</li>
+  <li>Press the big green <b>GO</b> button, then press it again where it says <b>SURE?</b></li>
+  <li>On a weekday between 8am and 3pm, within about 10 minutes, copies arrive in your Gmail marked <b>[TEST to …]</b>. They show you exactly what each school or sponsor will receive.</li>
+  <li>The cards now say <b>Test sent</b>.</li>
+</ol>
+<p class="warn"><b>Good to know:</b> leads marked <b>Test sent</b> go to the real people as soon as you switch test mode off. If you don't want one of them to go, open the card and click <b>Take it out of the queue</b> first.</p>
+
+<h3>Part F · Go live</h3>
+<ol class="steps">
+  <li>In the Google Sheet, click the tab <b>Settings</b> at the bottom.</li>
+  <li>Next to <b>Test mode</b>, change <b>YES</b> to <b>NO</b>.</li>
+  <li>Next to <b>Sending switched on</b>, change <b>NO</b> to <b>YES</b>.</li>
+  <li>That's it. From now on, every GO sends for real: up to <b>20 emails a day</b>, weekdays <b>8am–3pm</b>, about one every 10 minutes.</li>
+</ol>
+
+<h3>Every day: what the labels mean</h3>
+<table class="libt">
+<tr><th>Queued</th><td>Waiting its turn. It goes in the next sending window.</td></tr>
+<tr><th>Test sent</th><td>A practice copy went to you. It goes for real when test mode is off.</td></tr>
+<tr><th>Sent</th><td>Gone. The card moves to <b>Contacted</b>.</td></tr>
+<tr><th>Follow-up sent</th><td>No reply after 8 days, so one polite reminder went out. There's never a second one.</td></tr>
+<tr><th>Replied</th><td>They wrote back. <b>Reply to them yourself from Gmail</b>, then move the card along.</td></tr>
+<tr><th>No reply</th><td>Nothing back 10 days after the reminder. Try phoning, or leave it.</td></tr>
+<tr><th>Asked to stop</th><td>They said "stop". Never email them again. They're added to "Do not contact".</td></tr>
+<tr><th>Bounced</th><td>The address doesn't work. Look for another one on their website.</td></tr>
+<tr><th>On hold</th><td>Not sent on purpose, for example someone at that school was emailed in the last 30 days. Open the card to see why.</td></tr>
+<tr><th>Problem</th><td>Something went wrong. Open the card to read what, or ask Adam.</td></tr>
+</table>
+<p><b>To pause everything</b> (holiday, illness, too many replies): on the Pipeline page press <b>❚❚ Pause sending</b>. Press <b>▶ Resume sending</b> to carry on.</p>
+
+<h3>If something goes wrong</h3>
+<table class="libt">
+<tr><th>"Sorry, unable to open the file"</th><td>More than one Google account is signed in. Use the Incognito window from Part D.</td></tr>
+<tr><th>No Bop Boppers menu</th><td>Wait 20 seconds and reload. Make sure you're signed in as licbibo@gmail.com.</td></tr>
+<tr><th>Check email set-up says PROBLEM</th><td>Redo Part C. The "Send mail as" line in Gmail must show lianne@bopboppers.co.za.</td></tr>
+<tr><th>GO pressed but nothing arrives</th><td>It only sends on weekdays, 8am–3pm. Check it isn't paused and that Settings says Sending YES.</td></tr>
+<tr><th>Replies aren't reaching Gmail</th><td>Redo Part A and test it from your phone.</td></tr>
+<tr><th>Anything else</th><td>Press Pause, take a screenshot, and send it to Adam.</td></tr>
+</table>
+</div>
+</details>
+
+<details class="libg" id="lib-npo">
+<summary><span class="libn">2</span><span><b>Two set-ups: your business and a non-profit</b><small>Why to have both, the quick route now, and how to set up your own non-profit in 2027.</small></span></summary>
+<div class="libb">
+<p class="libbar"><button type="button" class="ghost libprint">Print this guide</button></p>
+<p class="warn">This is background research, not legal or tax advice. Fees and rules change. Check every step with your tax accountant before acting. <b>Before you take on a role in, or receive fees from, any non-profit, get advice from an immigration practitioner first</b> (your accountant can't advise on that part).</p>
+
+<h3>The short version</h3>
+<p>Many funders can only give to a <b>registered non-profit</b>, and companies get the most benefit (tax deductions and B-BBEE points) when they do. Schools and events, on the other hand, simply pay you for a show. These are two different jobs, so the best set-up is <b>two separate things</b>, and you keep both options open:</p>
+<div class="libtwo">
+  <div class="libbox"><h4>1 · The Bop Boppers business</h4><p>What you have now (run in your own name).</p><ul><li>Paid shows for schools, malls and events</li><li>Owns Bella, Banjo, the name, songs and scripts</li><li>Can become a (Pty) Ltd later if it grows</li><li>Free B-BBEE affidavit (see below)</li></ul></div>
+  <div class="libbox"><h4>2 · The non-profit</h4><p>For the free shows in under-resourced schools and ECDs.</p><ul><li>Receives sponsorship and donations</li><li>Can give donors tax receipts (18A) once approved</li><li>Run by an independent board of 3 or more</li><li>Uses the characters under a licence from you</li></ul></div>
+</div>
+<p>How money flows: a sponsor pays the non-profit → the non-profit books the Bop Boppers for free shows at an agreed fee (today about <b>R1,200 for performers plus fuel</b> per show) → the business performs. The board approves the fee, so everything stays above board.</p>
+
+<h3>Route 1 · Now: work through a host charity</h3>
+<p>Until your own non-profit exists, funders that need a registered organisation can pay a partner charity you already work with, such as <b>SAVE Foundation</b> (hosting the Christmas 2026 show) or <b>Sing for Africa</b>. The charity receives the money and pays for the shows. In the dashboard these funders are marked <b>"Via host charity"</b>.</p>
+<p><b>Agree these in a short letter with the charity before the first sponsor pays:</b></p>
+<ul class="check">
+  <li>The money is kept for Bop Boppers free shows only.</li>
+  <li>The fee per show, and how quickly the charity pays you after each show.</li>
+  <li>Any admin percentage the charity keeps (ask; 5–10% is common, but it's theirs to set).</li>
+  <li>Whether the charity has <b>18A</b> status and will give donors receipts.</li>
+  <li>Who chooses the schools and who sends the sponsor the photo report.</li>
+  <li>How either side can end the arrangement, and what happens to unspent money.</li>
+</ul>
+<p>Good: it can start this month and costs nothing to set up. Less good: the money sits with someone else, which you said you're happy with "to a certain degree".</p>
+
+<h3>Route 2 · 2027: your own non-profit company (NPC)</h3>
+<ol class="steps">
+  <li><b>Find your board: at least 3 people</b> who aren't related to each other (SARS asks for three "unconnected" people). Your idea fits well: a teacher, an ECD practitioner, someone good with money, a community leader.</li>
+  <li><b>Accountant drafts the founding document</b> (the "MOI"). It says the non-profit exists for children's education, its money can't be paid out as profit, and it uses the Bop Boppers characters under licence. A professionally drafted MOI typically costs a few thousand rand; get a quote.</li>
+  <li><b>Register the company with CIPC</b> (online). Reserve the name (about R50 online), then register the NPC (about R475 without members). Its name will end in "NPC". Government says this takes about <b>25 working days</b>.</li>
+  <li><b>Open a bank account</b> in the non-profit's name. Keep it completely separate from your own money.</li>
+  <li><b>Register as an NPO with Social Development</b> (free). Applications are now online only. It takes about <b>two months</b>. Help in Cape Town: Western Cape NPO Help Desk, 9 Wale Street.</li>
+  <li><b>Apply to SARS</b> on eFiling (form EI1, free) for <b>PBO</b> status (no income tax) and <b>section 18A</b> (so donors get tax receipts). Ask your accountant how long SARS is currently taking: it can be several months.</li>
+  <li><b>Sign a licence</b> between you (the business) and the non-profit. It lets the non-profit use Bella, Banjo and the name for free shows, says you still own them, and says how it can be ended.</li>
+</ol>
+
+<h3>Every year after that</h3>
+<ul class="check">
+  <li>CIPC annual return (small fee).</li>
+  <li>Social Development annual report: a short story of the year plus the accounts. Thousands of NPOs are struck off each year for missing this, so put it in the diary.</li>
+  <li>SARS annual return, and 18A receipts for every donation.</li>
+  <li>At least one board meeting, with written minutes.</li>
+</ul>
+
+<h3>B-BBEE: a free win for the business</h3>
+<p>A small business (under R10 million a year) usually doesn't need a paid certificate: a free <b>sworn affidavit</b> signed in front of a commissioner of oaths (for example at a police station) does the job. Ask your accountant to confirm and send you the right form. Corporates often ask for this before paying a supplier.</p>
+
+<h3>Side by side</h3>
+<table class="libt cmp">
+<tr><th></th><th>Business only</th><th>Host charity</th><th>Own NPC</th></tr>
+<tr><th>Ready</th><td>Now</td><td>Within weeks</td><td>About 6–12 months</td></tr>
+<tr><th>Set-up cost</th><td>None</td><td>None</td><td>A few thousand rand, mostly the MOI</td></tr>
+<tr><th>Funders that need a non-profit</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><th>Donor tax receipts (18A)</th><td>No</td><td>If the charity has 18A</td><td>Yes, once SARS approves</td></tr>
+<tr><th>Who controls the money</th><td>You</td><td>The charity</td><td>Your board</td></tr>
+<tr><th>Yearly admin</th><td>Low</td><td>Low</td><td>Medium</td></tr>
+</table>
+
+<h3>Questions to take to your accountant</h3>
+<ul class="check">
+  <li>Is an NPC "without members" right for us, and can you draft the MOI and licence?</li>
+  <li>Can my business be paid by the NPC for shows, and how do we keep that at arm's length?</li>
+  <li>Can I use the B-BBEE affidavit, and which form?</li>
+  <li>How long is SARS taking for PBO and 18A at the moment?</li>
+  <li>Is the "Bop Boppers" name still protected at CIPC? (The defensive name registration ran 2018–2020.) Should we register a trade mark?</li>
+</ul>
+<p class="note">Sources checked December 2026: gov.za (non-profit company and NPO registration), SARS tax-exempt institutions pages, Western Cape NPO Help Desk.</p>
+</div>
+</details>
+
+<section class="libg libmore" id="lib-more">
+<h3>More guides to add</h3>
+<p class="note">Ideas for the next pages in the Library. Tell Adam which ones you'd like.</p>
+<ul class="libideas">
+  <li><b>Quick start: using this dashboard.</b> Find leads, add them to the Pipeline, press GO, deal with replies.</li>
+  <li><b>Answering a reply.</b> Ready-to-use replies for "send more info", "what does it cost?", "not this year" and "yes please".</li>
+  <li><b>Sponsor packages.</b> One school, ten schools, a term, a Christmas tour: what each costs and what the sponsor gets.</li>
+  <li><b>After every free show.</b> A checklist: photos (with permission), child count, teacher quote, and a one-page report for the sponsor.</li>
+  <li><b>Proof that it works.</b> Where to keep thank-you letters, numbers since 2016, and testimonials for pitches.</li>
+  <li><b>When to contact whom.</b> School holidays, CSI budget seasons and grant deadlines on one calendar.</li>
+  <li><b>Email rules.</b> The basics of POPIA, the "stop" promise and why we never buy email lists.</li>
+  <li><b>Useful links.</b> The promo video, logos, photos and your Facebook and Instagram.</li>
+</ul>
+</section>
+
 </div></main>
 </div>
 
@@ -851,7 +1104,7 @@ const hasC=o=>!!(o.contact_email||o.contact_phone||o.general_email||o.general_ph
 const stCls=s=>s==="Past client"?"past":s==="New lookalike"?"new":"prospect";
 $("sStage").innerHTML='<option value="">Pipeline: any</option><option value="in">In the pipeline</option><option value="out">Not in the pipeline</option>';
 const snapSales=o=>({name:o.org_name,kind:o.segment||"",region:[o.suburb,o.region].filter(Boolean).join(", "),contact_name:o.contact_name||"",email:o.contact_email||o.general_email||"",phone:o.contact_phone||o.general_phone||"",website:o.website||"",deadline:(o.timing&&o.timing.pitch_by)||"",pay:(o.capacity&&o.capacity.pay_tier)||""});
-const PAGES={hot:["pageHot","tHot","#hot"],pipe:["pagePipe","tPipe","#pipeline"],clients:["pageClients","tClients","#clients"],sales:["pageSales","tSales","#prospects"],schools:["pageSchools","tSchools","#schools"],spon:["pageSpon","tSpon","#sponsors"]};
+const PAGES={hot:["pageHot","tHot","#hot"],pipe:["pagePipe","tPipe","#pipeline"],clients:["pageClients","tClients","#clients"],sales:["pageSales","tSales","#prospects"],schools:["pageSchools","tSchools","#schools"],spon:["pageSpon","tSpon","#sponsors"],lib:["pageLib","tLib","#library"]};
 function tab(which){Object.entries(PAGES).forEach(([k,[pg,tb]])=>{if($(pg))$(pg).hidden=k!==which;if($(tb))$(tb).setAttribute("aria-selected",k===which)});
   try{history.replaceState(null,"",PAGES[which][2])}catch(e){}
   if((which==="sales"||which==="clients")&&!loaded)load();
@@ -1007,8 +1260,8 @@ async function load(){
     db.collection("sales").onSnapshot(s=>{pipe={};rows(s).forEach(r=>pipe[r.id]=r);render();smigrate()},()=>{});
     db.collection("clients").onSnapshot(s=>{cli={};rows(s).forEach(r=>cli[r.id]=r);render()},()=>{})}
 }
-const HASH={"#hot":"hot","#hot-leads":"hot","#pipeline":"pipe","#clients":"clients","#prospects":"sales","#sales":"sales","#schools":"schools","#sponsors":"spon","#sponsorship":"spon"};
-tab(HASH[location.hash]||"hot");if(!loaded)load();
+const HASH={"#hot":"hot","#hot-leads":"hot","#pipeline":"pipe","#clients":"clients","#prospects":"sales","#sales":"sales","#schools":"schools","#sponsors":"spon","#sponsorship":"spon","#library":"lib","#lib-email":"lib","#lib-npo":"lib"};
+window.__BBH=location.hash;tab(HASH[location.hash]||"hot");if(!loaded)load();
 const SMAP={"Contacted":"Contacted","Quoted":"Quoted / Applied","Booked":"Won","Not now":"Lost"};let smig=false;
 async function smigrate(){if(smig||!all.length)return;smig=true;await DL.whenReady();
   for(const [id,p] of Object.entries(pipe)){const st=SMAP[p.stage];if(!st||DL.get("sales",id))continue;const o=all.find(x=>x.id===id);if(!o)continue;
@@ -1219,6 +1472,14 @@ if(location.hash==="#schools"&&!$("pageSchools").hidden)window.BB_SCHOOLS();
     upd();bar.hidden=false;$("pickN").textContent=sel.size?`${sel.size} still selected`:"Done";
     $("pickMsg").textContent=`Added ${a} to the pipeline`+(skip?`, ${skip} already there`:"")+(fail?`, ${fail} couldn't be added`:"")+".";
     $("pickAdd").disabled=!sel.size;setTimeout(()=>{if(!sel.size)bar.hidden=true},5000)};
+})();
+</script>
+<script>
+(()=>{const $=i=>document.getElementById(i);
+function openLib(id){window.BB_TAB&&window.BB_TAB("lib");const d=$(id);if(d){if(d.tagName==="DETAILS")d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),50)}}
+document.querySelectorAll("a.libjump").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openLib(a.getAttribute("href").slice(1))}));
+document.querySelectorAll(".libprint").forEach(b=>b.addEventListener("click",()=>{const g=b.closest("details");document.querySelectorAll("details.libg").forEach(d=>{d.dataset.p=d===g?"1":"";d.style.display=d===g?"":"none"});g.open=true;window.print();document.querySelectorAll("details.libg").forEach(d=>d.style.display="")}));
+const h=window.__BBH||location.hash;if(h==="#lib-email"||h==="#lib-npo")openLib(h.slice(1));
 })();
 </script>
 </body>
